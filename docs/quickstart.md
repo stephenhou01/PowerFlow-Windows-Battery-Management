@@ -20,4 +20,4 @@ Extrae todos los archivos juntos, conserva portable.txt y abre PowerFlow.exe. Pu
 
 すべてのファイルを同じフォルダーに展開し、portable.txt を残したまま PowerFlow.exe を起動します。時計の横にあるアイコンをクリックし、F4 キーで「言語」を選びます。アイコンの右クリックからも変更できます。初期設定では Windows の表示言語に従います。F6 はバッテリーの健全度、F7 は電力使用状況です。バッテリー駆動中は既定でアプリ名ごとに日別集計し、30 日間保存します。F7 で停止や削除ができます。前面アプリ別の放電量は PC 全体の値です。CPU 使用時間は別に集計します。Data フォルダーは暗号化されていないため、共有しないでください。
 
-[GitHub](https://github.com/stephenhou01/PowerFlow-Windows)
+[GitHub](https://github.com/stephenhou01/PowerFlow-Windows-Battery-Management)

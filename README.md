@@ -6,7 +6,7 @@
 Windows battery monitor · Charging power in watts · Time to full</p>
 
 <p align="center">
-<a href="https://github.com/stephenhou01/PowerFlow-Windows/releases/latest/download/PowerFlow.exe"><strong>下载 EXE</strong></a> · <a href="https://github.com/stephenhou01/PowerFlow-Windows/releases/latest/download/PowerFlow-Portable.zip">便携版 ZIP</a> · <a href="docs/usage.zh-CN.md">中文使用说明</a>
+<a href="https://github.com/stephenhou01/PowerFlow-Windows-Battery-Management/releases/latest/download/PowerFlow.exe"><strong>下载 EXE</strong></a> · <a href="https://github.com/stephenhou01/PowerFlow-Windows-Battery-Management/releases/latest/download/PowerFlow-Portable.zip">便携版 ZIP</a> · <a href="docs/usage.zh-CN.md">中文使用说明</a>
 </p>
 
 <p align="center">
@@ -25,11 +25,11 @@ PowerFlow 是一款适用于 Windows 10 和 11 笔记本的离线电池监控工
 
 ## 30 秒上手
 
-1. 下载并双击 [PowerFlow.exe](https://github.com/stephenhou01/PowerFlow-Windows/releases/latest/download/PowerFlow.exe)。如果没看到图标，展开时钟旁的隐藏图标区域。
+1. 下载并双击 [PowerFlow.exe](https://github.com/stephenhou01/PowerFlow-Windows-Battery-Management/releases/latest/download/PowerFlow.exe)。如果没看到图标，展开时钟旁的隐藏图标区域。
 2. 悬停看瓦数和预计完成时间。单击展开面板，右键可以切换迷你窗、主题、通知或退出。
 3. 在「充电换算」选择「按电量」或「按时长」，拖动绿色滑块。试算不会修改充电策略。
 
-需要 .NET Framework 4.8 和 Windows 标准电池驱动。发行版为 x86，已在 Windows 10 x64 上验证。当前版本未做代码签名。可在[发布页](https://github.com/stephenhou01/PowerFlow-Windows/releases/latest)下载 SHA-256 校验值。
+需要 .NET Framework 4.8 和 Windows 标准电池驱动。发行版为 x86，已在 Windows 10 x64 上验证。当前版本未做代码签名。可在[发布页](https://github.com/stephenhou01/PowerFlow-Windows-Battery-Management/releases/latest)下载 SHA-256 校验值。
 
 ## 语言切换与使用指南
 
@@ -81,4 +81,4 @@ PowerFlow 是一款适用于 Windows 10 和 11 笔记本的离线电池监控工
 
 生成文件位于 `bin\` 和 `dist\`。更多细节见 [使用说明](docs/usage.zh-CN.md) 和 [构建与开发文档](docs/development.zh-CN.md)。
 
-遇到兼容性问题？请在 [Issues](https://github.com/stephenhou01/PowerFlow-Windows/issues) 说明 Windows 版本、机型系列、接电状态和缺失字段。请勿上传序列号、设备标识或个人电池历史。
+遇到兼容性问题？请在 [Issues](https://github.com/stephenhou01/PowerFlow-Windows-Battery-Management/issues) 说明 Windows 版本、机型系列、接电状态和缺失字段。请勿上传序列号、设备标识或个人电池历史。

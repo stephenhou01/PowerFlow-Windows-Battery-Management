@@ -4,7 +4,7 @@
 
 <p align="center"><strong>Windows battery management and charging power in the system tray</strong></p>
 <p align="center">
-<a href="https://github.com/stephenhou01/PowerFlow-Windows/releases/latest/download/PowerFlow.exe"><strong>Download EXE</strong></a> · <a href="https://github.com/stephenhou01/PowerFlow-Windows/releases/latest/download/PowerFlow-Portable.zip">Portable ZIP</a> · <a href="https://github.com/stephenhou01/PowerFlow-Windows/releases/latest">Release notes</a>
+<a href="https://github.com/stephenhou01/PowerFlow-Windows-Battery-Management/releases/latest/download/PowerFlow.exe"><strong>Download EXE</strong></a> · <a href="https://github.com/stephenhou01/PowerFlow-Windows-Battery-Management/releases/latest/download/PowerFlow-Portable.zip">Portable ZIP</a> · <a href="https://github.com/stephenhou01/PowerFlow-Windows-Battery-Management/releases/latest">Release notes</a>
 </p>
 <p align="center">
 <a href="README.md">简体中文</a> · English · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.ja.md">日本語</a>
@@ -53,4 +53,4 @@ Run these commands in Windows PowerShell 5.1 at the repository root. The scripts
 .\package.ps1
 ```
 
-The executable goes into `bin`, and packages go into `dist`. See the [developer guide in Chinese](docs/development.zh-CN.md) for details. For [compatibility reports](https://github.com/stephenhou01/PowerFlow-Windows/issues), include the Windows version, laptop family and missing fields. Please omit device identifiers and personal history.
+The executable goes into `bin`, and packages go into `dist`. See the [developer guide in Chinese](docs/development.zh-CN.md) for details. For [compatibility reports](https://github.com/stephenhou01/PowerFlow-Windows-Battery-Management/issues), include the Windows version, laptop family and missing fields. Please omit device identifiers and personal history.

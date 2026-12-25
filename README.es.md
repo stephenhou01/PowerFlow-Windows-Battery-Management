@@ -4,7 +4,7 @@
 
 <p align="center"><strong>Gestión de la batería en Windows 10 y 11</strong></p>
 <p align="center">
-<a href="https://github.com/stephenhou01/PowerFlow-Windows/releases/latest/download/PowerFlow.exe"><strong>Descargar EXE</strong></a> · <a href="https://github.com/stephenhou01/PowerFlow-Windows/releases/latest/download/PowerFlow-Portable.zip">Versión portátil</a> · <a href="https://github.com/stephenhou01/PowerFlow-Windows/releases/latest">SHA-256</a>
+<a href="https://github.com/stephenhou01/PowerFlow-Windows-Battery-Management/releases/latest/download/PowerFlow.exe"><strong>Descargar EXE</strong></a> · <a href="https://github.com/stephenhou01/PowerFlow-Windows-Battery-Management/releases/latest/download/PowerFlow-Portable.zip">Versión portátil</a> · <a href="https://github.com/stephenhou01/PowerFlow-Windows-Battery-Management/releases/latest">SHA-256</a>
 </p>
 <p align="center">
 <a href="README.md">简体中文</a> · <a href="README.en.md">English</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.ja.md">日本語</a>
