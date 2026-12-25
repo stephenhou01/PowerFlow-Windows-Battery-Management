@@ -14,7 +14,7 @@ class Layout {
         type.GetField("home",BindingFlags.NonPublic|BindingFlags.Static).SetValue(null,dir);
         using(var host=(Controller)Activator.CreateInstance(type,priv,null,new object[]{-1},null)){
             using(var provider=new WindowsProvider()){
-                var a=provider.Read();host.Engine.Add(a,0,true);
+                var a=provider.Read();host.Engine.Add(a,0,true);host.History.Track(new Reading(),a,null,true);
                 Console.WriteLine("Real driver sample: "+a.Time+" "+a.Watts+" W");
             }
             using(var panel=new PanelWindow(host)){
@@ -27,14 +27,14 @@ class Layout {
                     // A 1324px window cannot be physically hosted on a 1080px display. Paint the full layout off-screen as well.
                     typeof(Surface).GetField("ScaleUI",priv).SetValue(panel,k);
                     int width=(int)Math.Round(372*k),height=(int)Math.Round(662*k);
-                    for(int i=0;i<5;i++){
+                    foreach(int i in new[]{0,1,2,3,4,6,7}){
                         panel.Go(i);
                         using(var b=new Bitmap(width,height))using(var g=Graphics.FromImage(b)){
                             typeof(PanelWindow).GetMethod("OnPaint",priv).Invoke(panel,new object[]{new PaintEventArgs(g,new Rectangle(0,0,width,height))});
                             b.Save(Path.Combine(dir,"dpi"+zoom+"-"+i+".png"),System.Drawing.Imaging.ImageFormat.Png);
                         }
                     }
-                    Console.WriteLine("PASS "+zoom+"% "+panel.Width+"x"+panel.Height+" fitted; offscreen "+width+"x"+height+" 5 pages");
+                    Console.WriteLine("PASS "+zoom+"% "+panel.Width+"x"+panel.Height+" fitted; offscreen "+width+"x"+height+" 7 pages");
                 }
             }
             type.GetMethod("Cleanup",priv).Invoke(host,null);

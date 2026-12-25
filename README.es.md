@@ -1,0 +1,31 @@
+﻿<p align="center"><img src="assets/powerflow.png" width="72" alt="PowerFlow"></p>
+
+<h1 align="center">PowerFlow for Windows 1.5</h1>
+
+<p align="center"><strong>Potencia de carga, autonomía y salud de la batería en la bandeja del sistema</strong></p>
+<p align="center">
+<a href="https://github.com/stephenhou01/PowerFlow-Windows/releases/latest/download/PowerFlow.exe"><strong>Descargar EXE</strong></a> · <a href="https://github.com/stephenhou01/PowerFlow-Windows/releases/latest/download/PowerFlow-Portable.zip">Versión portátil</a> · <a href="https://github.com/stephenhou01/PowerFlow-Windows/releases/latest">SHA-256</a>
+</p>
+<p align="center">
+<a href="README.md">简体中文</a> · <a href="README.en.md">English</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.ja.md">日本語</a>
+</p>
+
+PowerFlow es un monitor de batería sin conexión para portátiles con Windows 10 y 11. Muestra la potencia neta de la batería, el tiempo de carga estimado y los ciclos. Las capturas usan datos de demostración.
+
+<p align="center">
+<img src="assets/es.png" width="43%" alt="PowerFlow · Potencia de carga, autonomía y salud de la batería en la bandeja del sistema">
+<img src="assets/es-dark.png" width="43%" alt="PowerFlow · Versión portátil · Potencia de carga, autonomía y salud de la batería en la bandeja del sistema">
+</p>
+
+## Primeros pasos
+
+1. Abre PowerFlow.exe o extrae el ZIP completo y conserva portable.txt. Pulsa el icono junto al reloj. Se requiere .NET Framework 4.8. El programa se distribuye sin firma digital.
+2. Pulsa **F4** o haz clic derecho en el icono y elige **Idioma**. PowerFlow sigue el idioma de Windows y usa el inglés si el idioma no está disponible. La selección manual se aplica al instante y se recuerda al reiniciar.
+3. En **Carga**, elige **Carga** o **Tiempo** y arrastra el control para calcular cuánto tardarías en ganar 30 puntos de batería o cuánto puedes cargar en 10 minutos.
+4. **F5** abre el flujo de energía. Para estimar el consumo del equipo y las pérdidas hace falta medir la potencia de entrada. La potencia nominal del cargador puede ser distinta.
+
+## Salud de la batería y datos locales
+
+**F6** muestra la capacidad, los ciclos y la evolución de la batería. **F7** agrupa la descarga del equipo según la aplicación en primer plano y muestra por separado el tiempo de CPU. Estos datos no permiten medir con precisión el consumo exclusivo de cada aplicación.
+
+El seguimiento por aplicación se activa de forma predeterminada al usar la batería. Puedes pausarlo o borrar los datos en F7. Los totales diarios por aplicación se conservan 30 días, las curvas de potencia 90 días y las capacidades diarias a largo plazo. Los datos locales no están cifrados. Se guardan en `%LOCALAPPDATA%\PowerFlow` o en `Data` en modo portátil.

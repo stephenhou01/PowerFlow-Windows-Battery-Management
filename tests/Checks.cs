@@ -13,7 +13,7 @@ class Checks {
         return new Reading{Time=t,AC=ac,Watts=watts,Wh=wh,Full=50,Design=55,Voltage=10,Percent=wh*2,Packs=1};
     }
     static void Main(string[] args){
-        var e=new Engine();e.Add(R(25),0,true);
+        L.Use("zh");var e=new Engine();e.Add(R(25),0,true);
         Check("instant",e.Minutes==60 && e.Estimate=="即时功率");
         Check("current",e.Current.Amps==2.5);
         Check("health",Math.Abs(e.Current.Health.Value-90.909)<.001);
@@ -121,6 +121,8 @@ class Checks {
         }
         File.Delete(dbpath);
         if(File.Exists(dbpath+"-journal"))File.Delete(dbpath+"-journal");
+        TrendChecks.Run(args[0],Check);
+        LanguageChecks.Run(args[0],Check);
         Console.WriteLine("TOTAL PASS "+count);
     }
 }

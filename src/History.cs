@@ -4,8 +4,8 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Runtime.InteropServices;
 namespace PowerFlow {
-// SQLite via Windows' built-in engine. SQL accepts only invariant numbers and constants.
-internal sealed class History : IDisposable {
+// SQLite via Windows' built-in engine. SQL accepts only invariant numbers, encoded identifiers and constants.
+internal sealed partial class History : IDisposable {
     const string Lib="winsqlite3.dll";
     [UnmanagedFunctionPointer(CallingConvention.StdCall)]delegate int Row(IntPtr arg,int count,IntPtr values,IntPtr names);
     [DllImport(Lib,CallingConvention=CallingConvention.StdCall,CharSet=CharSet.Unicode,ExactSpelling=true)]static extern int sqlite3_open16(string path,out IntPtr db);
@@ -39,13 +39,13 @@ internal sealed class History : IDisposable {
             Ready=Run("PRAGMA busy_timeout=120; PRAGMA journal_mode=TRUNCATE; PRAGMA cache_size=-512; CREATE TABLE IF NOT EXISTS points(t INTEGER PRIMARY KEY,s INTEGER,mode INTEGER,w REAL,p REAL,energy REAL,sec REAL); CREATE INDEX IF NOT EXISTS sessions ON points(s); CREATE INDEX IF NOT EXISTS charge_idx ON points(s,p,energy,sec) WHERE mode=1;");
             if(!Ready)return;
             lastFlush=lastPrune=Reading.Now;
-            Prune(); Learn(e);
+            CreateStats(); Prune(); Learn(e);
             Run("SELECT t,s,mode,w,p FROM points WHERE t>"+(Reading.Now-3600000)+" AND t<"+Reading.Now+" ORDER BY t",r=>{
                 e.Series.Add(new Dot{T=long.Parse(r[0]),Session=long.Parse(r[1]),State=(Mode)int.Parse(r[2]),W=Maybe(r[3]),P=Maybe(r[4])});
             });
         }catch{Ready=false;}
     }
-    void Prune(){Run("DELETE FROM points WHERE t<"+(Reading.Now-90L*86400000));}
+    void Prune(){PruneStats();Run("DELETE FROM points WHERE t<"+(Reading.Now-90L*86400000));}
     static double? Maybe(string s){return s==null?(double?)null:double.Parse(s,Inv);}
     public void Learn(Engine e){
         Array.Clear(e.PriorSec,0,20);Array.Clear(e.PriorWh,0,20);
@@ -74,10 +74,18 @@ internal sealed class History : IDisposable {
     public void Flush(){
         if(!Ready)return;
         AppendTail();
-        if(pending.Count==0)return;
+        if(pending.Count==0 && staged.Count==0 && (today==null || today.Last==lastSaved))return;
         lastFlush=Reading.Now;
-        if(Run("INSERT OR REPLACE INTO points VALUES "+string.Join(",",pending))){pending.Clear();WriteFailed=false;}
-        else{WriteFailed=true;if(pending.Count>240)pending.RemoveRange(0,pending.Count-240);}
+        var prior=lastSaved;
+        if(Run("BEGIN IMMEDIATE") && SaveStats() &&
+            (pending.Count==0 || Run("INSERT OR REPLACE INTO points VALUES "+string.Join(",",pending))) && Run("COMMIT")){
+            pending.Clear();staged.Clear();WriteFailed=false;StatsFailed=false;
+        }else{
+            Run("ROLLBACK");lastSaved=prior;StatsFailed=true;
+            // Keep the original charging log usable even if the new tables fail.
+            if(pending.Count>0 && Run("INSERT OR REPLACE INTO points VALUES "+string.Join(",",pending))){pending.Clear();WriteFailed=false;}
+            else{WriteFailed=true;if(pending.Count>240)pending.RemoveRange(0,pending.Count-240);}
+        }
     }
     public List<SpanInfo> Sessions(long exclude,int page){
         var list=new List<SpanInfo>();

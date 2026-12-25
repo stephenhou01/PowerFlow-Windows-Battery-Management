@@ -1,20 +1,21 @@
-<p align="center"><img src="assets/powerflow.png" width="72" alt="PowerFlow"></p>
+﻿<p align="center"><img src="assets/powerflow.png" width="72" alt="PowerFlow"></p>
 
-<h1 align="center">PowerFlow for Windows</h1>
+<h1 align="center">PowerFlow for Windows 1.5</h1>
 
 <p align="center"><strong>在系统托盘看充电功率、剩余时间和电池健康度</strong><br>
 Windows battery monitor · Charging speed · Time to full</p>
 
 <p align="center">
-<a href="https://github.com/stephenhou01/PowerFlow-Windows/releases/latest/download/PowerFlow.exe"><strong>下载 EXE</strong></a>　·　
-<a href="https://github.com/stephenhou01/PowerFlow-Windows/releases/latest/download/PowerFlow-Portable.zip">便携版 ZIP</a>　·　
-<a href="https://github.com/stephenhou01/PowerFlow-Windows/releases/latest">版本说明与校验值</a>　·　
-<a href="README.en.md">English</a>
+<a href="https://github.com/stephenhou01/PowerFlow-Windows/releases/latest/download/PowerFlow.exe"><strong>下载 EXE</strong></a> · <a href="https://github.com/stephenhou01/PowerFlow-Windows/releases/latest/download/PowerFlow-Portable.zip">便携版 ZIP</a> · <a href="docs/usage.zh-CN.md">中文使用说明</a>
+</p>
+
+<p align="center">
+简体中文 · <a href="README.en.md">English</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.ja.md">日本語</a>
 </p>
 
 插上电源，电池实际在以多少瓦充电？出门前还有 10 分钟，能多充多少电？
 
-PowerFlow 是面向 Windows 10 和 Windows 11 笔记本的 **Windows 电源管理与 Windows 电池管理工具**。它把充放电功率放进任务栏通知区域，单击就能看充电速度、预计充满时间、电池健康度和循环次数。应用使用简体中文，可离线运行，无需账号。
+PowerFlow 是面向 Windows 10 和 Windows 11 笔记本的 **Windows 电源管理与 Windows 电池管理工具**。它把充放电功率放进任务栏通知区域，单击就能看充电速度、预计充满时间、电池健康度和循环次数。支持中、英、法、西、日五种语言，可离线运行，无需账号。
 
 <p align="center">
 <img src="assets/charging-power.png" width="43%" alt="Windows 笔记本充电功率监控，拖动滑块估算充入 30% 需要多久">　
@@ -28,7 +29,15 @@ PowerFlow 是面向 Windows 10 和 Windows 11 笔记本的 **Windows 电源管�
 2. 悬停看瓦数和预计完成时间。单击展开面板，右键可以切换迷你窗、主题、通知或退出。
 3. 在「充电换算」选择「按电量」或「按时长」，拖动绿色滑块。试算不会修改充电策略。
 
-需要 .NET Framework 4.8 和 Windows 标准电池驱动。发行版为 x86，已在 Windows 10 x64 上验证。当前版本未做代码签名。可从 [Releases](https://github.com/stephenhou01/PowerFlow-Windows/releases/latest) 获取 SHA-256 校验值，也可自行编译。
+需要 .NET Framework 4.8 和 Windows 标准电池驱动。发行版为 x86，已在 Windows 10 x64 上验证。当前版本未做代码签名。可在[发布页](https://github.com/stephenhou01/PowerFlow-Windows/releases/latest)下载 SHA-256 校验值。
+
+## 语言切换
+
+默认跟随 Windows 显示语言，也可右键托盘图标选择「语言 / Language」，或打开面板按 **F4**。选择立即生效，下次启动保留。简体中文、English、Français、Español 和日本語共用一个 EXE，其他系统语言默认回退到英语。
+
+## 电池衰减和程序用电
+
+打开「观察」可显示长期满充容量、循环次数、健康度变化和每 30 天趋势。用电分析按前台时段汇总整机电池耗电，并提供独立的 CPU 活动排行。默认在电池放电时按程序名汇总，记录保留 30 天。按 F7 可暂停或清除。前台整机放电量和 CPU 时间都不能精确计量单个程序的独立能耗。请勿分享个人数据库。详见[使用说明](docs/usage.zh-CN.md)。
 
 ## 电源和电池监控
 
@@ -49,7 +58,7 @@ PowerFlow 是面向 Windows 10 和 Windows 11 笔记本的 **Windows 电源管�
 ## 数据留在本机
 
 - 单文件版保存在 `%LOCALAPPDATA%\PowerFlow`。便携版请先解压，保留 `portable.txt`，数据保存在程序旁的 `Data` 文件夹。
-- 历史保留最近 90 天。程序默认关闭开机启动和通知，不安装驱动。
+- 充电曲线保留 90 天，程序名与用电按日汇总保留 30 天，电池容量日记录长期保留。程序默认关闭开机启动和通知，不安装驱动。
 - 电池容量可读时，充电电量显示四位小数。显示位数不代表硬件测量精度。预测目标不会更改硬件充电上限。
 
 ## 从源码构建

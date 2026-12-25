@@ -80,18 +80,39 @@ internal sealed class Canvas {
     public void Circle(float x,float y,float r,Color c){
         using(var b=new SolidBrush(c))G.FillEllipse(b,x-r,y-r,2*r,2*r);
     }
+    static Font TextFont(string text,float size,bool bold,bool latin){
+        string face=latin?(bold?"Segoe UI Semibold":"Segoe UI"):L.Face;
+        if(text=="日本語")face="Yu Gothic UI";
+        if(text=="简体中文")face="Microsoft YaHei UI";
+        return new Font(face,size,bold&&!latin?FontStyle.Bold:FontStyle.Regular,GraphicsUnit.Pixel);
+    }
+    public float WidthOf(string text,float size,bool bold=false){
+        using(var font=TextFont(text,size,bold,false))using(var fmt=new StringFormat(StringFormat.GenericTypographic))
+            return G.MeasureString(text,font,1000,fmt).Width;
+    }
     public float Text(string s,float x,float y,float w,float h,float size,Color color,bool bold=false,int align=0,bool latin=false){
         G.TextRenderingHint=latin||bold?TextRenderingHint.AntiAliasGridFit:TextRenderingHint.AntiAlias;
-        using(var f=new Font(latin?(bold?"Segoe UI Semibold":"Segoe UI"):"Microsoft YaHei UI",size,bold&&!latin?FontStyle.Bold:FontStyle.Regular,GraphicsUnit.Pixel))
+        using(var f=TextFont(s,size,bold,latin))
         using(var sf=new StringFormat(StringFormat.GenericTypographic){LineAlignment=StringAlignment.Center,Alignment=(StringAlignment)align,FormatFlags=StringFormatFlags.NoWrap,Trimming=StringTrimming.EllipsisCharacter})
         using(var b=new SolidBrush(color)){
-            if(!latin && size<13 && (!bold || size<12)){
+            float measured=G.MeasureString(s,f,3000,sf).Width;
+            float ratio=measured>0?Math.Min(1,(w-.8f)/measured):1;
+            #if CHECKLAYOUT
+            if(ratio<.91f)System.Console.WriteLine("FIT "+L.Code+" "+ratio.ToString("0.00",System.Globalization.CultureInfo.InvariantCulture)+" "+s);
+            #endif
+            // Fit short localized labels. Keep very long program names legible by eliding.
+            if(ratio<1f && ratio>=.79f){
+                using(var adjusted=TextFont(s,Math.Max(9.5f,size*ratio),bold,latin))
+                    G.DrawString(s,adjusted,b,new RectangleF(x,y,w,h),sf);
+                return w;
+            }
+            if(!latin && L.Code=="zh" && size<13 && (!bold || size<12) && s!="日本語"){
                 using(var shape=new GraphicsPath()){
                     shape.AddString(s,f.FontFamily,(int)f.Style,size,new RectangleF(x,y,w,h),sf);
                     G.FillPath(b,shape);
                 }
             }else G.DrawString(s,f,b,new RectangleF(x,y,w,h),sf);
-            return G.MeasureString(s,f,1000,sf).Width;
+            return measured;
         }
     }
     public void Icon(string type,float x,float y,float size,Color c){

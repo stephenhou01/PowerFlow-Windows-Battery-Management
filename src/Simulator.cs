@@ -46,7 +46,7 @@ internal sealed partial class PanelWindow {
     static string TrialTime(int seconds){
         if(seconds<3600)return ShortTime(seconds);
         int minutes=(int)Math.Round(seconds/60.0,MidpointRounding.AwayFromZero);
-        return minutes/60+"小时"+(minutes%60==0?"":minutes%60+"分");
+        return minutes/60+L.HourTiny+(minutes%60==0?"":L.TimeSpace+minutes%60+L.MinTiny);
     }
     void Stepper(Canvas c,int x,bool add){
         bool hot=Zone(x-14,RailY-14,28,28,()=>Choose(byTime,Amount+(add?1:-1)));
@@ -59,8 +59,8 @@ internal sealed partial class PanelWindow {
     void Simulator(Canvas c){
         var p=c.P;var scenario=E.Simulate(byTime,Amount);
         c.Line(31,255,341,255,p.Line);
-        Segments(c,29,263,121,26,new[]{"按电量","按时长"},byTime?1:0,i=>Choose(i==1,i==1?trialMinutes:trialPoints),11.7f);
-        string input=byTime?Amount+" 分钟":"充 "+Amount+"%";
+        Segments(c,29,263,121,26,new[]{L.ByCharge,L.ByTime},byTime?1:0,i=>Choose(i==1,i==1?trialMinutes:trialPoints),11.7f);
+        string input=byTime?Amount+L.MinUnit:L.Format(L.ToGain,Amount);
         string output=byTime?Fmt(scenario.Gain,"+0.00","%"):scenario.Seconds.HasValue?TrialTime(scenario.Seconds.Value):"—";
         c.Text(input,152,261,68,29,13,p.Ink,true,2);
         c.Text("≈",221,260,23,29,16,p.Faint,false,1,true);
@@ -73,13 +73,13 @@ internal sealed partial class PanelWindow {
         c.Rect(RailLeft,RailY-2.5f,Math.Max(5,knob-RailLeft),5,2.5f,p.Green);
         if(hover||sliding)c.Circle(knob,RailY,12,Color.FromArgb(44,p.Green));
         c.Circle(knob,RailY,8.5f,p.Green);c.Circle(knob,RailY,5.8f,p.Card);
-        string basis=scenario.PriorTime.HasValue?Reading.Local(scenario.PriorTime.Value).ToString("HH:mm")+" 历史模拟":"等速模拟";
+        string basis=scenario.PriorTime.HasValue?L.Format(L.Prior,Reading.Local(scenario.PriorTime.Value).ToString("HH:mm")):L.Steady;
         string note;
-        if(!scenario.Gain.HasValue)note="等待有效的充电功率和满充容量";
-        else if(!scenario.Seconds.HasValue)note="按最近充电速度换算，时长超出可估算范围";
-        else if(scenario.Beyond)note=basis+"  ·  到 "+scenario.Limit+"% 最多还能充 "+Fmt(scenario.Available,"0.00","%");
-        else if(scenario.Available.HasValue)note=basis+"  ·  预计电量 "+Fmt(E.Current.GaugePercent,"0.00","%")+" → "+Fmt(E.Current.GaugePercent+scenario.Gain,"0.00","%");
-        else note=basis+"  ·  拖动滑块可换算充电量和时长";
+        if(!scenario.Gain.HasValue)note=L.NeedRate;
+        else if(!scenario.Seconds.HasValue)note=L.TooLong;
+        else if(scenario.Beyond)note=L.Format(L.MaxGain,basis,scenario.Limit,Fmt(scenario.Available,"0.00","%"));
+        else if(scenario.Available.HasValue)note=L.Format(L.Predicted,basis,Fmt(E.Current.GaugePercent,"0.00","%"),Fmt(E.Current.GaugePercent+scenario.Gain,"0.00","%"));
+        else note=L.Format(L.Drag,basis);
         c.Text(note,24,319,324,24,11.4f,p.Muted,false,1);
     }
 }

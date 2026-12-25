@@ -73,7 +73,7 @@ internal sealed partial class PanelWindow:Surface {
         FormClosing+=(s,e)=>{if(e.CloseReason==CloseReason.UserClosing){e.Cancel=true;Dismiss();}};
     }
     protected override void Dispose(bool disposing){if(disposing)animation.Dispose();base.Dispose(disposing);}
-    internal void Dismiss(){StopDrag();animation.Stop();Hide();HiddenAt=Reading.Now;Host.Cadence();BufferedGraphicsManager.Current.Invalidate();}
+    internal void Dismiss(){StopDrag();confirmUntil=0;animation.Stop();Hide();HiddenAt=Reading.Now;Host.Cadence();BufferedGraphicsManager.Current.Invalidate();}
     internal void Open(int page){
         Rectangle area=Screen.FromPoint(Cursor.Position).WorkingArea;
         if(!Visible || !area.Contains(Location))LayoutAt(new Point(area.Left+10,area.Top+10));
@@ -85,6 +85,7 @@ internal sealed partial class PanelWindow:Surface {
     }
     internal void Go(int page){
         StopDrag();Page=page;focus=-1;FlowVisibility();
+        ResetView();
         if(page==2){historyPage=0;Reload();}
         Invalidate();
     }
@@ -92,6 +93,7 @@ internal sealed partial class PanelWindow:Surface {
         if(KeyForTrial(e.KeyCode)){e.Handled=true;return;}
         if(e.KeyCode==Keys.Escape || e.KeyCode==Keys.Back){if(Page==0)Dismiss();else Go(0);}
         if(e.KeyCode>=Keys.F1 && e.KeyCode<=Keys.F5)Go((int)e.KeyCode-(int)Keys.F1);
+        if(e.KeyCode==Keys.F6 || e.KeyCode==Keys.F7)Go(e.KeyCode==Keys.F6?6:7);
         if(e.KeyCode==Keys.Enter && focus>=0 && focus<zones.Count)zones[focus].Value();
         if(e.KeyCode==Keys.Tab && zones.Count>0){focus=(focus+(e.Shift?-1:1)+zones.Count)%zones.Count;Invalidate();}
         base.OnKeyDown(e);
@@ -101,7 +103,7 @@ internal sealed partial class PanelWindow:Surface {
         var prior=mouse;
         mouse=new PointF(e.X/ScaleUI,e.Y/ScaleUI);
         if(sliding){DragTo(mouse.X);return;}
-        if(focus<0 && !(Page==0 && (mouse.Y>=403 && mouse.Y<=451 || prior.Y>=403 && prior.Y<=451)) && !zones.Exists(z=>z.Key.Contains(prior)!=z.Key.Contains(mouse)))return;
+        if(focus<0 && !(Page==6 && (mouse.Y>265 && mouse.Y<400 || prior.Y>265 && prior.Y<400)) && !(Page==0 && (mouse.Y>=403 && mouse.Y<=451 || prior.Y>=403 && prior.Y<=451)) && !zones.Exists(z=>z.Key.Contains(prior)!=z.Key.Contains(mouse)))return;
         Cursor=Page==0 && OnRail(mouse)?Cursors.SizeWE:zones.Exists(z=>z.Key.Contains(mouse))?Cursors.Hand:Cursors.Default;
         focus=-1;Invalidate();
     }
@@ -144,9 +146,9 @@ internal sealed partial class PanelWindow:Surface {
         if(Page==0)Home(c);
         else{
             Button(c,"back",14,13,34,34,()=>Go(0));
-            c.Text(new[]{"","详细信息","充电历史","设置","功率流向"}[Page],53,12,215,35,17,p.Ink,true);
+            c.Text(new[]{"",L.Details,L.History,L.Settings,L.Flow,"",L.Insights,L.Insights}[Page],53,12,215,35,17,p.Ink,true);
             if(Page!=3)Button(c,"gear",316,13,34,34,()=>Go(3));
-            if(Page==1)Details(c);else if(Page==2)HistoryPage(c);else if(Page==3)Preferences(c);else FlowPage(c);
+            if(Page==1)Details(c);else if(Page==2)HistoryPage(c);else if(Page==3)Preferences(c);else if(Page==4)FlowPage(c);else ObservePage(c);
         }
         Footer(c);
         if(focus>=0 && focus<zones.Count){

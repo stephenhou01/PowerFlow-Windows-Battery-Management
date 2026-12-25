@@ -61,7 +61,7 @@ internal sealed class MiniWindow:Surface {
         c.Line(106,12,106,28,p.Line);
         c.Text(a.GaugeLabel,109,0,80,39,14,p.Ink,true,1,true);
         c.Line(191,12,191,28,p.Line);
-        c.Text(E.Minutes.HasValue?E.Minutes+"m":a.State==Mode.Full?"已满":"—",193,0,59,39,13,p.Muted,true,1);
+        c.Text(E.Minutes.HasValue?E.Minutes+L.MinTiny:a.State==Mode.Full?L.MiniFull:"—",193,0,59,39,13,p.Muted,true,1);
     }
 }
 }

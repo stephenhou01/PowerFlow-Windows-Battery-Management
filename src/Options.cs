@@ -5,18 +5,22 @@ using System.Windows.Forms;
 namespace PowerFlow {
 internal sealed class Options {
     readonly string file;
+    public string Language="auto";
     public int Theme,Target,Alpha=90,X=int.MinValue,Y=int.MinValue;
     public bool Mini,ClickThrough,Top=true,AutoHide,NotifyFull,NotifyAlert;
-    public bool Stored=true;
+    public bool Stored=true,TrackApps=true;
     public Options(string root){
         file=Path.Combine(root,"settings.ini");
         try{
             if(!File.Exists(file))return;
             foreach(var line in File.ReadAllLines(file)){
                 var p=line.Split('=');int n;
-                if(p.Length!=2 || !int.TryParse(p[1],out n))continue;
+                if(p.Length!=2)continue;
+                if(p[0]=="language"){Language=L.Normalize(p[1]);continue;}
+                if(!int.TryParse(p[1],out n))continue;
                 bool on=n==1;
                 switch(p[0]){
+                    case "trackApps":TrackApps=on;break;
                     case "theme":if(n>=0 && n<=2)Theme=n;break;
                     case "target":if(n==0 || n>=40 && n<=100)Target=n;break;
                     case "alpha":if(n>=40 && n<=100)Alpha=n;break;
@@ -29,7 +33,7 @@ internal sealed class Options {
     }
     public void Save(){
         try{
-            File.WriteAllLines(file+".new",new[]{"theme="+Theme,"target="+Target,"alpha="+Alpha,"x="+X,"y="+Y,"mini="+B(Mini),"pass="+B(ClickThrough),"top="+B(Top),"autoHide="+B(AutoHide),"notifyFull="+B(NotifyFull),"notifyAlert="+B(NotifyAlert)});
+            File.WriteAllLines(file+".new",new[]{"language="+Language,"trackApps="+B(TrackApps),"theme="+Theme,"target="+Target,"alpha="+Alpha,"x="+X,"y="+Y,"mini="+B(Mini),"pass="+B(ClickThrough),"top="+B(Top),"autoHide="+B(AutoHide),"notifyFull="+B(NotifyFull),"notifyAlert="+B(NotifyAlert)});
             if(File.Exists(file))File.Replace(file+".new",file,null);else File.Move(file+".new",file);Stored=true;
         }catch{Stored=false;}
     }
@@ -46,7 +50,7 @@ internal sealed class Options {
     public static void ToggleRun(){
         try{using(var key=Registry.CurrentUser.CreateSubKey(RunKey)){
             if(StartUp)key.DeleteValue("PowerFlow",false);else key.SetValue("PowerFlow",Command);
-        }}catch{MessageBox.Show("无法更新当前用户的登录启动项。","PowerFlow");}
+        }}catch{MessageBox.Show(L.RunFailed,"PowerFlow");}
     }
 }
 }

@@ -69,7 +69,18 @@ internal sealed class Engine {
         return new ChargeScenario(byTime,amount,rate,Current.GaugePercent,ceiling,prior);
     }
     public int Target=100;
-    public string Estimate="暂不可用";
+    enum Basis {None,Windows,Weighted,Instant,Goal,Curve}
+    Basis basis;
+    public string Estimate {get{
+        switch(basis){
+            case Basis.Windows:return L.SystemEstimate;
+            case Basis.Weighted:return L.Weighted;
+            case Basis.Instant:return L.Instant;
+            case Basis.Goal:return L.Reached;
+            case Basis.Curve:return L.Curve;
+            default:return L.Unavailable;
+        }
+    }}
     public bool Slow;
     public long Session;
     double peak;
@@ -104,10 +115,10 @@ internal sealed class Engine {
         Reading r=Current;
         Target=target>0?target:(r.Limit??100);
         var charging=r.State==Mode.Charge;
-        Minutes=null;Speed=null;Average=null;WindowSeconds=0;Estimate="暂不可用";
+        Minutes=null;Speed=null;Average=null;WindowSeconds=0;basis=Basis.None;
         if(!InFlow)return;
         if(!r.Watts.HasValue || Math.Abs(r.Watts.Value)<0.05){
-            if(!charging && r.Life.HasValue){Minutes=r.Life; Estimate="系统续航";}
+            if(!charging && r.Life.HasValue){Minutes=r.Life; basis=Basis.Windows;}
             return;
         }
         double observed;int span;
@@ -117,15 +128,15 @@ internal sealed class Engine {
         double avg=weighted.Value;
         Average=avg;
         if(r.Full>0)Speed=100*avg/(60*r.Full);
-        Estimate=observed>=12?"加权均值":"即时功率";
+        basis=observed>=12?Basis.Weighted:Basis.Instant;
         if(!charging){
             if(r.Wh.HasValue)SetMinutes(r.Wh.Value/avg*60);
-            if(!Minutes.HasValue && r.Life.HasValue){Minutes=r.Life;Estimate="系统续航";}
+            if(!Minutes.HasValue && r.Life.HasValue){Minutes=r.Life;basis=Basis.Windows;}
             return;
         }
         if(!(r.Full>0) || !r.Wh.HasValue)return;
         double pos=r.Wh.Value/r.Full.Value*100;
-        if(pos>=Target){Estimate="已达目标";return;}
+        if(pos>=Target){basis=Basis.Goal;return;}
         double total=0;
         for(int i=Bin(pos);i<20 && i*5<Target;i++){
             double amount=Math.Min(Target,(i+1)*5)-Math.Max(pos,i*5);
@@ -135,7 +146,7 @@ internal sealed class Engine {
             if(PriorSec[i]>=90 && PriorWh[i]>0){
                 double weight=(i==Bin(pos)?.25:.8)*Math.Min(1,PriorSec[i]/300);
                 watts=avg*(1-weight)+(PriorWh[i]*3600/PriorSec[i])*weight;
-                Estimate="历史曲线";
+                basis=Basis.Curve;
             }
             total+=amount*.01*r.Full.Value/watts*60;
         }
@@ -162,15 +173,15 @@ internal sealed class Engine {
         if(minutes>0 && minutes<10080 && !double.IsNaN(minutes))Minutes=(int)Math.Ceiling(minutes);
     }
     public string When { get {return Minutes.HasValue?Reading.Local(Current.Time).AddMinutes(Minutes.Value).ToString("HH:mm"):"—";} }
-    public string Duration {get {return Minutes.HasValue?Minutes.Value+" 分钟":"暂不可用";}}
-    public string Until {get{return Target==100?"充满":"到 "+Target+"%";}}
+    public string Duration {get {return Minutes.HasValue?Minutes.Value+L.MinUnit:L.Unavailable;}}
     public string Forecast {
         get {
-            if(Current.State==Mode.Full)return "电池已充满";
-            if(Current.State==Mode.Protected)return "已达到充电保护上限";
-            if(Estimate=="已达目标")return "已达到预测目标";
-            if(!Minutes.HasValue)return "预计时间暂不可用";
-            return Current.State==Mode.Charge?"约 "+Duration+Until+"   ·   "+When:"预计续航 "+Duration+"   ·   "+When;
+            if(Current.State==Mode.Full)return L.Charged;
+            if(Current.State==Mode.Protected)return L.Protection;
+            if(basis==Basis.Goal)return L.AtGoal;
+            if(!Minutes.HasValue)return L.NoEta;
+            if(Current.State!=Mode.Charge)return L.Format(L.TimeLeft,Duration,When);
+            return Target==100?L.Format(L.TimeFull,Duration,When):L.Format(L.TimeTarget,Duration,Target,When);
         }
     }
 }

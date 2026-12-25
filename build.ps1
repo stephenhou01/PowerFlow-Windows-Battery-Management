@@ -8,7 +8,7 @@ $dir=(Resolve-Path -LiteralPath $Destination).Path
 Push-Location $PSScriptRoot
 try {
     $common=@('/nologo','/utf8output','/optimize+','/warn:4','/r:System.Management.dll')
-    & $compiler @common /target:exe "/out:$dir\MakeIcon.exe" tools\MakeIcon.cs src\Drawing.cs src\Native.cs src\Readings.cs src\PowerMeter.cs
+    & $compiler @common /target:exe "/out:$dir\MakeIcon.exe" tools\MakeIcon.cs src\Drawing.cs src\Language.cs src\Strings.cs src\Native.cs src\Readings.cs src\PowerMeter.cs
     if($LASTEXITCODE){throw '图标编译失败'}
     & "$dir\MakeIcon.exe" "$dir\PowerFlow.ico"
     if($LASTEXITCODE){throw '图标生成失败'}

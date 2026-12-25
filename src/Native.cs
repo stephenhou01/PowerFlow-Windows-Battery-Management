@@ -46,6 +46,18 @@ internal static class Native {
         int got; int[] data=new int[count];
         return DeviceIoControl(h,code,input,input.Length*4,data,count*4,out got,IntPtr.Zero)&&got>=4*count ? data:null;
     }
+    // Only a digest, never the manufacturer's raw identifier, enters the history.
+    internal static string PackKey(SafeFileHandle h,int tag){
+        try{
+            int got;int[] data=new int[256];
+            if(!DeviceIoControl(h,0x294044,new[]{tag,7,0},12,data,1024,out got,IntPtr.Zero)||got<2||got>1024)return null;
+            byte[] raw=new byte[got];Buffer.BlockCopy(data,0,raw,0,got);
+            while(got>1 && raw[got-1]==0 && raw[got-2]==0)got-=2;
+            if(got<2)return null;
+            using(var sha=System.Security.Cryptography.SHA256.Create())
+                return BitConverter.ToString(sha.ComputeHash(raw,0,got),0,16).Replace("-","");
+        }catch{return null;}
+    }
     internal static int Tag(SafeFileHandle h){var v=Query(h,0x294040,new int[]{0},1);return v==null?0:v[0];}
     internal static int[] Info(SafeFileHandle h,int tag,int level){return Query(h,0x294044,new int[]{tag,level,0},level==0?9:1);}
     internal static int[] Status(SafeFileHandle h,int tag){return Query(h,0x29404C,new int[]{tag,0,15,-1,-1},4);}

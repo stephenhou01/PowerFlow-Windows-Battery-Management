@@ -18,7 +18,12 @@ internal sealed class Reading {
     public int Packs;
     public bool? AC;
     public bool Charging, Discharging, Relative;
-    public string Source="传感器暂不可用";
+    public string PackKey;
+    string source;
+    public string Source {
+        get{return source==null?L.NoSensor:source=="Win32.Power"?L.SystemPower:source;}
+        set{source=value;}
+    }
     public double? Amps {get {return Voltage>0 && Watts.HasValue ? Math.Abs(Watts.Value)/Voltage : null;}}
     public double? Health {get {return Design>0 ? Full*100/Design : null;}}
     public int DisplayPct {get {return Percent.HasValue?Math.Min(100,Math.Max(0,(int)Math.Round(Percent.Value,MidpointRounding.AwayFromZero))):-1;}}
@@ -34,7 +39,7 @@ internal sealed class Reading {
     public string GaugeLabel {
         get {
             double? value=ChargePercent;
-            if(value.HasValue)return value.Value.ToString("0.0000",System.Globalization.CultureInfo.InvariantCulture)+"%";
+            if(value.HasValue)return value.Value.ToString("0.0000",System.Globalization.CultureInfo.CurrentCulture)+"%";
             return DisplayPct>=0?DisplayPct+"%":"—";
         }
     }
@@ -50,14 +55,14 @@ internal sealed class Reading {
     }
     public static string Label(Mode m){
         switch(m){
-            case Mode.Charge:return "正在充电";
-            case Mode.Drain:return "正在放电";
-            case Mode.OnACDrain:return "已插电，仍在放电";
-            case Mode.Full:return "已充满";
-            case Mode.Protected:return "已达保护上限";
-            case Mode.Paused:return "已插电，充电暂停";
-            case Mode.OnBattery:return "使用电池";
-            default:return "读数暂不可用";
+            case Mode.Charge:return L.Charging;
+            case Mode.Drain:return L.Draining;
+            case Mode.OnACDrain:return L.PlugDrain;
+            case Mode.Full:return L.Full;
+            case Mode.Protected:return L.LimitReached;
+            case Mode.Paused:return L.Paused;
+            case Mode.OnBattery:return L.Mobile;
+            default:return L.NoReading;
         }
     }
     public static long Now {get{return DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();}}
@@ -70,6 +75,7 @@ internal sealed class Reading {
         var a=all[0]; a.Packs=all.Count;
         if(a.Cycles<=0)a.Cycles=null;
         if(all.Count==1)return a;
+        a.PackKey=all.All(b=>!string.IsNullOrEmpty(b.PackKey)) ? string.Join("-",all.Select(b=>b.PackKey).OrderBy(s=>s,StringComparer.Ordinal)):null;
         // Never sum voltages or report the cycle count of just one pack as the total.
         foreach(var b in all.Skip(1)){
             a.Relative|=b.Relative;
@@ -84,10 +90,11 @@ internal interface IBatteryProvider:IDisposable { Reading Read(); }
 internal sealed class DriverProvider : IBatteryProvider {
     List<SafeFileHandle> handles;
     long nextScan;
+    readonly Dictionary<SafeFileHandle,KeyValuePair<int,string>> keys=new Dictionary<SafeFileHandle,KeyValuePair<int,string>>();
     public void Dispose(){ if(handles!=null)foreach(var h in handles)h.Dispose(); handles=null; }
     public Reading Read(){
         if(handles==null || Reading.Now>=nextScan){
-            Dispose(); handles=Native.Open(); nextScan=Reading.Now+60000;
+            Dispose(); keys.Clear(); handles=Native.Open(); nextScan=Reading.Now+60000;
         }
         var packs=new List<Reading>();
         foreach(var h in handles){
@@ -105,6 +112,8 @@ internal sealed class DriverProvider : IBatteryProvider {
                 a.Wh=Reading.Unit(s[1],true); a.Full=Reading.Unit(d[4],false);
                 a.Design=Reading.Unit(d[3],false); a.Watts=Reading.Rate(s[3]);
             } else if(d[4]>0 && s[1]>=0)a.Percent=100.0*s[1]/d[4];
+            if(!keys.ContainsKey(h) || keys[h].Key!=t)keys[h]=new KeyValuePair<int,string>(t,Native.PackKey(h,t));
+            a.PackKey=keys[h].Value;
             packs.Add(a);
         }
         return Reading.Total(packs);
@@ -227,7 +236,7 @@ internal sealed class WindowsProvider:IBatteryProvider {
         if(ok){
             if(p.AC<=1)a.AC=p.AC==1;
             if(p.Percent<=100 && p.Flags!=128){
-                a.Percent=p.Percent;if(a.Packs==0 && !a.Wh.HasValue)a.Source="Win32 · 系统电源";
+                a.Percent=p.Percent;if(a.Packs==0 && !a.Wh.HasValue)a.Source="Win32.Power";
                 if(p.Flags!=255 && (p.Flags&8)!=0 && !a.Watts.HasValue)a.Charging=true;
             }
             if(p.Life>0 && p.Life<604800)a.Life=(p.Life+59)/60;
