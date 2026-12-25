@@ -2,8 +2,8 @@
 
 <h1 align="center">PowerFlow for Windows 1.5</h1>
 
-<p align="center"><strong>在系统托盘看充电功率、剩余时间和电池健康度</strong><br>
-Windows battery monitor · Charging speed · Time to full</p>
+<p align="center"><strong>在 Windows 系统托盘查看充电功率、电池健康度和预计充满时间</strong><br>
+Windows battery monitor · Charging power in watts · Time to full</p>
 
 <p align="center">
 <a href="https://github.com/stephenhou01/PowerFlow-Windows/releases/latest/download/PowerFlow.exe"><strong>下载 EXE</strong></a> · <a href="https://github.com/stephenhou01/PowerFlow-Windows/releases/latest/download/PowerFlow-Portable.zip">便携版 ZIP</a> · <a href="docs/usage.zh-CN.md">中文使用说明</a>
@@ -15,7 +15,7 @@ Windows battery monitor · Charging speed · Time to full</p>
 
 插上电源，电池实际在以多少瓦充电？出门前还有 10 分钟，能多充多少电？
 
-PowerFlow 是面向 Windows 10 和 Windows 11 笔记本的 **Windows 电源管理与 Windows 电池管理工具**。它把充放电功率放进任务栏通知区域，单击就能看充电速度、预计充满时间、电池健康度和循环次数。支持中、英、法、西、日五种语言，可离线运行，无需账号。
+PowerFlow 是一款适用于 Windows 10 和 11 笔记本的离线电池监控工具。托盘图标显示电池当前的充放电功率（W），单击可查看充电速度、剩余时间和循环次数。无需账号，支持中文、英语、法语、西班牙语和日语。
 
 <p align="center">
 <img src="assets/charging-power.png" width="43%" alt="Windows 笔记本充电功率监控，拖动滑块估算充入 30% 需要多久">　
@@ -31,15 +31,23 @@ PowerFlow 是面向 Windows 10 和 Windows 11 笔记本的 **Windows 电源管�
 
 需要 .NET Framework 4.8 和 Windows 标准电池驱动。发行版为 x86，已在 Windows 10 x64 上验证。当前版本未做代码签名。可在[发布页](https://github.com/stephenhou01/PowerFlow-Windows/releases/latest)下载 SHA-256 校验值。
 
-## 语言切换
+## 语言切换与使用指南
 
 默认跟随 Windows 显示语言，也可右键托盘图标选择「语言 / Language」，或打开面板按 **F4**。选择立即生效，下次启动保留。简体中文、English、Français、Español 和日本語共用一个 EXE，其他系统语言默认回退到英语。
+
+| 语言 | 使用指南 |
+| --- | --- |
+| 简体中文 | [Windows 电池管理与充电功率监控](docs/usage.zh-CN.md) |
+| English | [Windows battery management and charging power](README.en.md) |
+| Français | [Gestion de la batterie et puissance de charge sous Windows](README.fr.md) |
+| Español | [Gestión de la batería y potencia de carga en Windows](README.es.md) |
+| 日本語 | [Windows のバッテリー管理と充電電力の確認](README.ja.md) |
 
 ## 电池衰减和程序用电
 
 打开「观察」可显示长期满充容量、循环次数、健康度变化和每 30 天趋势。用电分析按前台时段汇总整机电池耗电，并提供独立的 CPU 活动排行。默认在电池放电时按程序名汇总，记录保留 30 天。按 F7 可暂停或清除。前台整机放电量和 CPU 时间都不能精确计量单个程序的独立能耗。请勿分享个人数据库。详见[使用说明](docs/usage.zh-CN.md)。
 
-## 电源和电池监控
+## Windows 电源管理与电池监控
 
 | 想知道什么 | 在哪里看 |
 | --- | --- |

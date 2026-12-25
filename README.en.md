@@ -2,7 +2,7 @@
 
 <h1 align="center">PowerFlow for Windows 1.5</h1>
 
-<p align="center"><strong>Battery charging watts, time to full and battery health in your system tray</strong></p>
+<p align="center"><strong>Windows battery management and charging power in the system tray</strong></p>
 <p align="center">
 <a href="https://github.com/stephenhou01/PowerFlow-Windows/releases/latest/download/PowerFlow.exe"><strong>Download EXE</strong></a> · <a href="https://github.com/stephenhou01/PowerFlow-Windows/releases/latest/download/PowerFlow-Portable.zip">Portable ZIP</a> · <a href="https://github.com/stephenhou01/PowerFlow-Windows/releases/latest">Release notes</a>
 </p>
@@ -10,7 +10,7 @@
 <a href="README.md">简体中文</a> · English · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.ja.md">日本語</a>
 </p>
 
-PowerFlow is an offline Windows battery monitor for laptops. See the net power going into or out of the battery, check whether the battery is draining while plugged in, and estimate how much charge you can gain before leaving. The same executable supports Simplified Chinese, English, French, Spanish and Japanese.
+PowerFlow is an offline Windows battery monitor for laptops. See how many watts reach your battery, check its health and cycle count, and estimate how much charge you can gain in 10 minutes. Click the tray icon to compare charging speed over time or check for battery drain while plugged in.
 
 <p align="center">
 <img src="assets/en.png" width="43%" alt="Battery charging monitor in light mode with an adjustable percentage and charging power graph">
@@ -28,11 +28,11 @@ Press **F4** and choose **Language**, or right-click the tray icon. PowerFlow fo
 
 The slider uses the recent charging rate. A separate forecast can learn how this battery slows down near full charge. The app compares full-charge capacity with design capacity for battery health and shows cycle count and temperature when the driver supplies them.
 
-## What the watts mean
+## How to check charging power on Windows
 
-The main number measures net battery power. The charger’s rated wattage, the USB-C Power Delivery contract and actual laptop input power can all differ. The **Power flow** panel can use a supported input meter or a reading you enter from an external USB-C meter to estimate laptop consumption including conversion losses. Battery power alone cannot establish charger output.
+The main panel shows the battery’s net charge or discharge rate in watts (W). The charger’s rated wattage, the USB-C Power Delivery contract and actual laptop input power can all differ. The **Power flow** panel can use a supported input meter or a reading you enter from an external USB-C meter to estimate laptop consumption including conversion losses. Battery power alone cannot establish charger output.
 
-## Battery trends and activity
+## Battery health, capacity loss and app activity
 
 Press F6 to see battery capacity, health and cycle changes. F7 shows whole-device discharge grouped by foreground app and a separate CPU activity ranking. Neither measures individual app energy directly. App tracking is enabled by default when running on battery and can be paused or cleared. Only daily app names and aggregates are saved locally. The database is unencrypted.
 
