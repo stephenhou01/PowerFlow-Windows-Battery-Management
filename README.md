@@ -1,0 +1,67 @@
+<p align="center"><img src="assets/powerflow.png" width="72" alt="PowerFlow"></p>
+
+<h1 align="center">PowerFlow for Windows</h1>
+
+<p align="center"><strong>在系统托盘看充电功率、剩余时间和电池健康度</strong><br>
+Windows battery monitor · Charging speed · Time to full</p>
+
+<p align="center">
+<a href="https://github.com/stephenhou01/PowerFlow-Windows/releases/latest/download/PowerFlow.exe"><strong>下载 EXE</strong></a>　·　
+<a href="https://github.com/stephenhou01/PowerFlow-Windows/releases/latest/download/PowerFlow-Portable.zip">便携版 ZIP</a>　·　
+<a href="https://github.com/stephenhou01/PowerFlow-Windows/releases/latest">版本说明与校验值</a>　·　
+<a href="README.en.md">English</a>
+</p>
+
+插上电源，电池实际在以多少瓦充电？出门前还有 10 分钟，能多充多少电？
+
+PowerFlow 是面向 Windows 10 和 Windows 11 笔记本的 **Windows 电源管理与 Windows 电池管理工具**。它把充放电功率放进任务栏通知区域，单击就能看充电速度、预计充满时间、电池健康度和循环次数。应用使用简体中文，可离线运行，无需账号。
+
+<p align="center">
+<img src="assets/charging-power.png" width="43%" alt="Windows 笔记本充电功率监控，拖动滑块估算充入 30% 需要多久">　
+<img src="assets/charging-time.png" width="43%" alt="Windows 电池管理深色模式，按充电时长换算预计增加的电量">
+</p>
+<p align="center"><sub>界面示例使用演示数据。运行时读取本机硬件，缺失的传感器会标记为暂不可用。</sub></p>
+
+## 30 秒上手
+
+1. 下载并双击 [PowerFlow.exe](https://github.com/stephenhou01/PowerFlow-Windows/releases/latest/download/PowerFlow.exe)。如果没看到图标，展开时钟旁的隐藏图标区域。
+2. 悬停看瓦数和预计完成时间。单击展开面板，右键可以切换迷你窗、主题、通知或退出。
+3. 在「充电换算」选择「按电量」或「按时长」，拖动绿色滑块。试算不会修改充电策略。
+
+需要 .NET Framework 4.8 和 Windows 标准电池驱动。发行版为 x86，已在 Windows 10 x64 上验证。当前版本未做代码签名。可从 [Releases](https://github.com/stephenhou01/PowerFlow-Windows/releases/latest) 获取 SHA-256 校验值，也可自行编译。
+
+## 电源和电池监控
+
+| 想知道什么 | 在哪里看 |
+| --- | --- |
+| 正在充电、暂停，还是插电仍在放电？ | 托盘图标与面板顶部显示方向和电池端净功率 |
+| 再充 30% 要多久？充 10 分钟能增加多少？ | 滑块支持 1–100 个百分点和 1–180 分钟，按最近充电速度换算 |
+| 什么时候充满？ | 查看预计剩余时间和本地完成时刻。积累历史后，预测会参考不同电量区间的充电速度 |
+| 换一根 USB-C 线，充电速度有变化吗？ | 保持相近的系统负载和电量，比较 5 分钟、30 分钟、1 小时或本次充电曲线 |
+| 电池损耗有多少？ | 查看设计容量、满充容量、健康度、循环次数，以及驱动支持的电池温度 |
+
+## Windows 充电器功率怎么看？
+
+主面板显示的是**电池端净功率**。例如，充电器标称 65 W，系统负载、转换损耗、电量和温度都会影响实际充入电池的瓦数。单看电池读数无法判断充电器是否输出了 65 W。
+
+打开「功率流向」可查看硬件支持的输入功率。若 Windows 没有提供独立输入计量，可以输入外接 USB-C 功率计的同一时刻实测值，估算电脑使用和转换损耗。请勿把铭牌功率或 USB-PD 协商上限填作实测值。
+
+## 数据留在本机
+
+- 单文件版保存在 `%LOCALAPPDATA%\PowerFlow`。便携版请先解压，保留 `portable.txt`，数据保存在程序旁的 `Data` 文件夹。
+- 历史保留最近 90 天。程序默认关闭开机启动和通知，不安装驱动。
+- 电池容量可读时，充电电量显示四位小数。显示位数不代表硬件测量精度。预测目标不会更改硬件充电上限。
+
+## 从源码构建
+
+在 Windows PowerShell 5.1 中进入仓库根目录。构建使用 .NET Framework 的 C# 编译器和 Windows 自带的 SQLite，无需下载 NuGet 包。
+
+```powershell
+.\build.ps1
+.\tests\Run.ps1
+.\package.ps1
+```
+
+生成文件位于 `bin\` 和 `dist\`。更多细节见 [使用说明](docs/usage.zh-CN.md) 和 [构建与开发文档](docs/development.zh-CN.md)。
+
+遇到兼容性问题？请在 [Issues](https://github.com/stephenhou01/PowerFlow-Windows/issues) 说明 Windows 版本、机型系列、接电状态和缺失字段。请勿上传序列号、设备标识或个人电池历史。

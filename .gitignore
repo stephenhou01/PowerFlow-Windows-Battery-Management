@@ -1,0 +1,26 @@
+# Local build products
+bin/
+obj/
+dist/
+.vs/
+*.exe
+*.pdb
+*.dll
+*.zip
+*.user
+*.suo
+
+# Runtime settings and hardware measurements
+Data/
+*.db
+*.db-*
+*.sqlite*
+*.ini
+*.log
+*.csv
+*.etl
+*.png
+!assets/*.png
+portable.txt
+.DS_Store
+Thumbs.db

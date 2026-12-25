@@ -1,0 +1,50 @@
+<p align="center"><img src="assets/powerflow.png" width="72" alt="PowerFlow"></p>
+
+<h1 align="center">PowerFlow for Windows</h1>
+
+<p align="center"><strong>Battery charging watts, time to full and battery health in your system tray</strong></p>
+<p align="center">
+<a href="https://github.com/stephenhou01/PowerFlow-Windows/releases/latest/download/PowerFlow.exe"><strong>Download EXE</strong></a> ·
+<a href="https://github.com/stephenhou01/PowerFlow-Windows/releases/latest/download/PowerFlow-Portable.zip">Portable ZIP</a> ·
+<a href="https://github.com/stephenhou01/PowerFlow-Windows/releases/latest">Release notes and checksums</a> ·
+<a href="README.md">简体中文</a>
+</p>
+
+PowerFlow is an offline Windows battery monitor for laptops. See the net power going into or out of the battery, check whether the battery is draining while plugged in, and estimate how much charge you can gain before leaving. **The desktop interface is in Simplified Chinese.**
+
+<p align="center">
+<img src="assets/charging-power.png" width="43%" alt="Battery charging monitor in light mode with an adjustable percentage and charging power graph">
+<img src="assets/charging-time.png" width="43%" alt="Dark mode time-based battery charging calculator">
+</p>
+<p align="center"><sub>Illustrations use labeled sample data. PowerFlow reads local battery sensors at runtime.</sub></p>
+
+## Get started
+
+1. Run [PowerFlow.exe](https://github.com/stephenhou01/PowerFlow-Windows/releases/latest/download/PowerFlow.exe). Look for a number in the system tray, including the hidden icons menu.
+2. Hover for watts and time to full. Click to see the battery panel. Right-click for the floating widget, notifications, themes or exit.
+3. Under **充电换算**, select **按电量** to estimate how long it takes to add 1–100 percentage points, or **按时长** to estimate the gain in 1–180 minutes. Drag the slider or use the arrow keys.
+
+The slider uses the recent charging rate. A separate forecast can learn how this battery slows down near full charge. The app compares full-charge capacity with design capacity for battery health and shows cycle count and temperature when the driver supplies them.
+
+## What the watts mean
+
+The main number measures net battery power. The charger’s rated wattage, the USB-C Power Delivery contract and actual laptop input power can all differ. The **功率流向** panel can use a supported input meter or a reading you enter from an external USB-C meter to estimate laptop consumption including conversion losses. Battery power alone cannot establish charger output.
+
+## Compatibility and privacy
+
+- Windows 10 or 11, .NET Framework 4.8 and a supported laptop battery driver. The x86 release was tested on Windows 10 x64. Some sensors depend on the manufacturer.
+- No account, network connection or extra driver is required. The release is unsigned. SHA-256 checksums are included in the release.
+- The standard build stores up to 90 days of history under `%LOCALAPPDATA%\PowerFlow`. Extract the portable ZIP into a writable directory and keep `portable.txt` to store data in the adjacent `Data` folder.
+- Startup and notifications are opt-in. Choosing an estimate target does not change firmware charging limits.
+
+## Build and test
+
+Run these commands in Windows PowerShell 5.1 at the repository root. The scripts use the .NET Framework compiler and Windows SQLite. No NuGet restore is required.
+
+```powershell
+.\build.ps1
+.\tests\Run.ps1
+.\package.ps1
+```
+
+The executable goes into `bin`, and packages go into `dist`. See the [developer guide in Chinese](docs/development.zh-CN.md) for details. For [compatibility reports](https://github.com/stephenhou01/PowerFlow-Windows/issues), include the Windows version, laptop family and missing fields. Please omit device identifiers and personal history.
