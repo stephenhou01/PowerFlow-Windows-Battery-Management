@@ -1,0 +1,105 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<powerTasks version="1">
+  <group key="lid" name="合盖休眠" hint="示例按合盖 10 分钟休眠，先核对本机策略">
+    <item id="s4" title="确认合盖策略和 S4 支持" cue="先检查电脑的睡眠模式和超时设置">
+      <step>用 powercfg /a 查看可用睡眠状态。</step>
+      <step>记录合盖后使用电池时的睡眠和休眠策略。</step>
+      <step>以下按电池合盖 10 分钟的示例核对。</step>
+      <check>按实际策略调整时间。此清单不会设置休眠。</check>
+    </item>
+    <item id="short" title="拔电合盖 5 分钟" cue="短暂离开时保持 S0 睡眠">
+      <step>拔下电源，记下时间，合盖 5 分钟再打开。</step>
+      <step>在“观察 → 睡眠”查看这段待机记录。</step>
+      <step>核对系统日志，看期间是否发生休眠。</step>
+      <check>保留快速唤醒，这段时间没有进入 S4。</check>
+    </item>
+    <item id="long" title="拔电合盖 12 分钟" cue="满 10 分钟后核实是否进入 S4">
+      <step>记下合盖时刻，使用电池连续合盖 12 分钟。</step>
+      <step>开盖后若屏幕未亮，短按一次电源键。</step>
+      <step>查看 Windows 系统日志的电源事件。</step>
+      <check>合盖满 10 分钟后有事件 42，有效状态为 5。</check>
+    </item>
+    <item id="cancel" title="计时中接电，再拔电" cue="接电取消，重新拔电后从头计时">
+      <step>使用电池合盖约 5 分钟，接电并保持合盖。</step>
+      <step>等原定 10 分钟过去，再次拔电，仍不打开。</step>
+      <step>再等 12 分钟后恢复，核对两次计时记录。</step>
+      <check>插电时不触发，重新拔电满 10 分钟才触发。</check>
+    </item>
+    <item id="ac" title="插电合盖 30 分钟" cue="保持原有插电策略">
+      <step>接上电源，合盖 30 分钟，期间不拔电。</step>
+      <step>重新打开，核对系统日志和电源事件。</step>
+      <step>插电时保留 Windows 原本的睡眠行为。</step>
+      <check>本次插电合盖没有触发 10 分钟休眠任务。</check>
+    </item>
+    <item id="night" title="合盖过夜 8 小时" cue="建议过夜掉电不超过 1 个百分点">
+      <step>确认长合盖测试通过，电量充足，断开电源。</step>
+      <step>记录开始时间和电量，合盖约 8 小时。</step>
+      <step>恢复后立即记下电量，并核对 S4 事件。</step>
+      <check>建议目标为掉电不超过 1 个百分点，重复两晚。</check>
+    </item>
+  </group>
+  <group key="power" name="功耗对照" hint="纯电池，每轮 15–20 分钟，只变一项">
+    <item id="base" title="记录日常功耗基线" cue="保留常用程序，连续工作 15–20 分钟">
+      <step>拔电后固定亮度、网络、工作内容和时长。</step>
+      <step>常用程序照常运行，全程保持开盖清醒。</step>
+      <step>记录开始和结束时的累计放电量及时间。</step>
+      <check>平均功率 = 耗电量（Wh）× 60 ÷ 分钟数。</check>
+    </item>
+    <item id="emulator" title="对比模拟器运行与退出" cue="比较运行与退出时的整机平均功率">
+      <step>先记录模拟器稳定运行时的整机功率。</step>
+      <step>保存工作后退出，确认对应进程已停止。</step>
+      <step>重复相同操作并计时，单独标注冷启动。</step>
+      <check>记录两轮平均功率、节省瓦数及使用影响。</check>
+    </item>
+    <item id="sync" title="暂停非必要的后台同步" cue="避开文件传输，逐一检查后台同步">
+      <step>恢复基线，确认当前没有重要传输或远程会话。</step>
+      <step>只暂停一项非必要同步，再测相同时长。</step>
+      <step>在“观察 → 用电分析”核对 CPU，测后恢复。</step>
+      <check>记录实际功率差，不用 CPU 秒代替耗电量。</check>
+    </item>
+    <item id="ai" title="逐个测试闲置 AI 客户端" cue="先确认没有正在运行的任务">
+      <step>保存工作，确保客户端没有未完成任务。</step>
+      <step>每轮只退出一个闲置客户端，再测同一负载。</step>
+      <step>恢复原状态后，再测试下一个客户端。</step>
+      <check>按程序名分别记录基线、实测功率与差值。</check>
+    </item>
+    <item id="display" title="降低屏幕亮度" cue="比较原亮度与 40%–60% 亮度">
+      <step>用同一页面、相同程序和网络条件测试。</step>
+      <step>先测原亮度，再调到舒适的 40%–60% 亮度。</step>
+      <step>保持内容和时长一致，记录两次耗电量。</step>
+      <check>记录可接受的亮度和对应的省电幅度。</check>
+    </item>
+    <item id="cpu" title="对比电池模式下的 CPU 策略" cue="只测试电池模式，保留插电设置">
+      <step>记下原始电池模式和功耗，不改插电设置。</step>
+      <step>尝试更节能的电池模式，重复同一工作。</step>
+      <step>对比耗时、流畅度和平均功率，必要时恢复。</step>
+      <check>记录节省瓦数，以及性能变化是否能接受。</check>
+    </item>
+  </group>
+  <group key="range" name="续航目标" hint="只计算电池供电、电脑清醒时的功耗">
+    <item id="stage8" title="第一阶段 · 平均功率 ≤ 8 W" cue="比较日常工作的平均功率">
+      <step>组合已验证有效、可接受的节能设置。</step>
+      <step>按平时工作方式使用电池，至少测试两轮。</step>
+      <step>剔除接电、熄屏和合盖时间，记录整机均值。</step>
+      <check>可重复测到平均功率不超过 8 W。</check>
+    </item>
+    <item id="stage6" title="第二阶段 · 平均功率 ≤ 6 W" cue="复测同一负载并检查流畅度">
+      <step>在第一阶段基础上复查持续运行的后台任务。</step>
+      <step>以相同的办公负载再次测量，排除待机时间。</step>
+      <step>记录所用应用、平均功率和流畅度。</step>
+      <check>日常操作流畅，平均功率稳定在 6 W 以内。</check>
+    </item>
+    <item id="hours8" title="实测纯电池续航 8 小时" cue="预留 5% 电量，排除待机和充电">
+      <step>充满后拔电，按正常工作强度使用并记录。</step>
+      <step>只累计清醒工作时间，排除中途充电和待机。</step>
+      <step>记录起止电量、工作时长和平均功率。</step>
+      <check>实测工作满 8 小时，建议保留至少 5% 电量。</check>
+    </item>
+    <item id="hours10" title="实测纯电池续航 10 小时" cue="与 8 小时测试保持相同工作强度">
+      <step>沿用 8 小时测试条件，记录满充容量。</step>
+      <step>排除待机和接电时间，电量过低时及时充电。</step>
+      <step>记录起止电量、工作时长和平均功率。</step>
+      <check>实测工作满 10 小时，建议保留 5% 电量。</check>
+    </item>
+  </group>
+</powerTasks>

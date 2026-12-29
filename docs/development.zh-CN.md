@@ -12,6 +12,12 @@
 
 默认生成 bin\PowerFlow.exe，打包生成 dist\PowerFlow.exe 和 dist\PowerFlow-Portable.zip。构建脚本接受 -Platform x86、x64 或 anycpu。x86 是当前发行目标。换平台前应重新测试电池驱动、SQLite 和 DPI。重编译会引入 PE 时间等差异，发布哈希只对应本次提供的二进制文件。tools\MakeIcon.cs 从同一矢量绘图代码输出多尺寸应用图标。
 
+## 1.8 应用耗电实测
+
+构建使用系统自带的 PDH 和 SQLite。build.ps1 会将仓库根目录的 PowerTasks.xml 作为资源嵌入应用，并同时构建每用户安装程序。package.ps1 生成独立 EXE、安装包、便携版和 SHA256SUMS.txt。发布前另运行 tests\Sleep.ps1、tests\Tasks.ps1、tests\Lab.ps1。后两组的界面测试使用示例数据目录。不要打包测试输出或实际用户目录。
+
+LabSampler.cs 用 PID、创建时间和会话对齐进程，按适配器与物理引擎合并 GPU Engine Running Time。LabWindow.cs 与 LabDrawing.cs 负责独立窗口，EnergyTrial.cs 负责对照状态、积分、汇总和 SQLite 表。采集复用原有后台轮询。新表只保存完整配对。详情见[计算与使用说明](app-tests.zh-CN.md)。
+
 ## 1.5 的五种显示语言
 
 Language.cs 通过 GetUserDefaultUILanguage 读取用户界面语言。settings.ini 里的 language 保存 auto、zh、en、fr、es 或 ja。自动模式按语言匹配地区变体，不支持的语言使用英语。Strings.cs 每项依次为简体中文、英语、法语、西班牙语和日语，带参数的句子按语言排列占位符。切换只更新界面线程、托盘和控件，SQLite 数值与程序分类键保持稳定。新增语言后请同步更新语言列表、选择区和 tests/LanguageChecks.cs。
@@ -44,7 +50,7 @@ Language.cs 通过 GetUserDefaultUILanguage 读取用户界面语言。settings.
 
 ```powershell
 $compiler="$env:WINDIR\Microsoft.NET\Framework\v4.0.30319\csc.exe"
-& $compiler /main:Layout /nologo /optimize+ /r:System.Management.dll /target:exe /platform:x86 /win32manifest:src\PowerFlow.manifest /out:bin\Layout.exe src\*.cs tests\Layout.cs
+& $compiler /main:Layout /nologo /optimize+ /r:System.Management.dll /target:exe /platform:x86 /win32manifest:src\PowerFlow.manifest /resource:PowerTasks.xml,PowerTasks.xml /out:bin\Layout.exe src\*.cs tests\Layout.cs
 .\bin\Layout.exe bin\layout-results
 ```
 

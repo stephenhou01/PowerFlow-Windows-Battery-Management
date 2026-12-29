@@ -85,15 +85,20 @@ internal sealed partial class PanelWindow:Surface {
     }
     internal void Go(int page){
         StopDrag();Page=page;focus=-1;FlowVisibility();
+        taskDetail=null;
         ResetView();
+        if(page==8){sleepSub=0;sleepOffset=0;spanDetail=null;sessionDetail=null;Host.Sleep.Force();Host.Sleep.Reload();}
         if(page==2){historyPage=0;Reload();}
         Invalidate();
     }
     protected override void OnKeyDown(KeyEventArgs e){
         if(KeyForTrial(e.KeyCode)){e.Handled=true;return;}
-        if(e.KeyCode==Keys.Escape || e.KeyCode==Keys.Back){if(Page==0)Dismiss();else Go(0);}
+        if(e.KeyCode==Keys.Escape || e.KeyCode==Keys.Back){if(Page==0)Dismiss();else if(Page==9&&taskDetail!=null)Go(9);else Go(0);}
         if(e.KeyCode>=Keys.F1 && e.KeyCode<=Keys.F5)Go((int)e.KeyCode-(int)Keys.F1);
         if(e.KeyCode==Keys.F6 || e.KeyCode==Keys.F7)Go(e.KeyCode==Keys.F6?6:7);
+        if(e.KeyCode==Keys.F8)Go(8);
+        if(e.KeyCode==Keys.F9)Go(9);
+        if(e.KeyCode==Keys.F10){Host.ShowLab();e.Handled=true;e.SuppressKeyPress=true;return;}
         if(e.KeyCode==Keys.Enter && focus>=0 && focus<zones.Count)zones[focus].Value();
         if(e.KeyCode==Keys.Tab && zones.Count>0){focus=(focus+(e.Shift?-1:1)+zones.Count)%zones.Count;Invalidate();}
         base.OnKeyDown(e);
@@ -145,8 +150,8 @@ internal sealed partial class PanelWindow:Surface {
         }
         if(Page==0)Home(c);
         else{
-            Button(c,"back",14,13,34,34,()=>Go(0));
-            c.Text(new[]{"",L.Details,L.History,L.Settings,L.Flow,"",L.Insights,L.Insights}[Page],53,12,215,35,17,p.Ink,true);
+            Button(c,"back",14,13,34,34,()=>Go(Page==9&&taskDetail!=null?9:0));
+            c.Text(new[]{"",L.Details,L.History,L.Settings,L.Flow,"",L.Insights,L.Insights,L.SleepLog,L.TaskTitle}[Page],53,12,215,35,17,p.Ink,true);
             if(Page!=3)Button(c,"gear",316,13,34,34,()=>Go(3));
             if(Page==1)Details(c);else if(Page==2)HistoryPage(c);else if(Page==3)Preferences(c);else if(Page==4)FlowPage(c);else ObservePage(c);
         }

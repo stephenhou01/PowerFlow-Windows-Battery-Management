@@ -24,3 +24,12 @@ Data/
 portable.txt
 .DS_Store
 Thumbs.db
+
+# Local test output and private records
+testoutput/
+SleepRequests/
+*.tsv
+*.bak
+*.tmp
+**/PowerTasks.xml
+!/PowerTasks.xml

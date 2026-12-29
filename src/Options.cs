@@ -8,7 +8,7 @@ internal sealed class Options {
     public string Language="auto";
     public int Theme,Target,Alpha=90,X=int.MinValue,Y=int.MinValue;
     public bool Mini,ClickThrough,Top=true,AutoHide,NotifyFull,NotifyAlert;
-    public bool Stored=true,TrackApps=true;
+    public bool Stored=true,TrackApps=true,TrackSleep=true;
     public Options(string root){
         file=Path.Combine(root,"settings.ini");
         try{
@@ -20,6 +20,7 @@ internal sealed class Options {
                 if(!int.TryParse(p[1],out n))continue;
                 bool on=n==1;
                 switch(p[0]){
+                    case "trackSleep":TrackSleep=on;break;
                     case "trackApps":TrackApps=on;break;
                     case "theme":if(n>=0 && n<=2)Theme=n;break;
                     case "target":if(n==0 || n>=40 && n<=100)Target=n;break;
@@ -33,7 +34,7 @@ internal sealed class Options {
     }
     public void Save(){
         try{
-            File.WriteAllLines(file+".new",new[]{"language="+Language,"trackApps="+B(TrackApps),"theme="+Theme,"target="+Target,"alpha="+Alpha,"x="+X,"y="+Y,"mini="+B(Mini),"pass="+B(ClickThrough),"top="+B(Top),"autoHide="+B(AutoHide),"notifyFull="+B(NotifyFull),"notifyAlert="+B(NotifyAlert)});
+            File.WriteAllLines(file+".new",new[]{"language="+Language,"trackApps="+B(TrackApps),"trackSleep="+B(TrackSleep),"theme="+Theme,"target="+Target,"alpha="+Alpha,"x="+X,"y="+Y,"mini="+B(Mini),"pass="+B(ClickThrough),"top="+B(Top),"autoHide="+B(AutoHide),"notifyFull="+B(NotifyFull),"notifyAlert="+B(NotifyAlert)});
             if(File.Exists(file))File.Replace(file+".new",file,null);else File.Move(file+".new",file);Stored=true;
         }catch{Stored=false;}
     }

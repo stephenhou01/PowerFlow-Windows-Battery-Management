@@ -1,10 +1,14 @@
 ﻿<p align="center"><img src="assets/powerflow.png" width="72" alt="PowerFlow"></p>
 
-<h1 align="center">PowerFlow for Windows 1.5</h1>
+<h1 align="center">PowerFlow for Windows 1.8</h1>
+
+パネルで **F10** を押すと、CPU 稼働時間の内訳、GPU エンジンの使用率、全体の放電量を確認できます。同じ長さの 2 区間でアプリを手動で起動・終了し、順序を入れ替えて再測定できます。結果は端末内に保存されます。F8 はスリープ履歴、F9 はタスク（中国語の例）です。
+
+[PowerFlow 1.8.0 · Setup](https://github.com/stephenhou01/PowerFlow-Windows-Battery-Management/raw/refs/heads/builds/v1.8.0/dist/PowerFlow-Setup.exe) · [SHA-256](https://github.com/stephenhou01/PowerFlow-Windows-Battery-Management/raw/refs/heads/builds/v1.8.0/dist/SHA256SUMS.txt)
 
 <p align="center"><strong>Windows のバッテリー管理と充電電力の確認</strong></p>
 <p align="center">
-<a href="https://github.com/stephenhou01/PowerFlow-Windows-Battery-Management/releases/latest/download/PowerFlow.exe"><strong>EXE をダウンロード</strong></a> · <a href="https://github.com/stephenhou01/PowerFlow-Windows-Battery-Management/releases/latest/download/PowerFlow-Portable.zip">ポータブル版</a> · <a href="https://github.com/stephenhou01/PowerFlow-Windows-Battery-Management/releases/latest">SHA-256</a>
+<a href="https://github.com/stephenhou01/PowerFlow-Windows-Battery-Management/raw/refs/heads/builds/v1.8.0/dist/PowerFlow.exe"><strong>EXE をダウンロード</strong></a> · <a href="https://github.com/stephenhou01/PowerFlow-Windows-Battery-Management/raw/refs/heads/builds/v1.8.0/dist/PowerFlow-Portable.zip">ポータブル版</a> · <a href="https://github.com/stephenhou01/PowerFlow-Windows-Battery-Management/releases/latest">SHA-256</a>
 </p>
 <p align="center">
 <a href="README.md">简体中文</a> · <a href="README.en.md">English</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.ja.md">日本語</a>

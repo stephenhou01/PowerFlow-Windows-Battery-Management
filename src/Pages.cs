@@ -105,7 +105,7 @@ internal sealed partial class PanelWindow {
         Segments(c,109,432,230,26,new[]{L.Automatic,"60%","80%","90%","100%"},Array.IndexOf(targets,o.Target),i=>{o.Target=targets[i];Host.Apply();},11.2f);
         LanguageCard(c);
         c.Text(L.TargetNote,19,565,334,22,11.5f,p.Muted,false,1);
-        c.Text(o.Stored?"PowerFlow  1.5   ·   "+L.LocalOnly:L.SettingsFailed,21,587,330,22,11.5f,o.Stored?p.Faint:p.Red,false,1);
+        c.Text(o.Stored?"PowerFlow  1.8   ·   "+L.LocalOnly:L.SettingsFailed,21,587,330,22,11.5f,o.Stored?p.Faint:p.Red,false,1);
     }
 }
 }

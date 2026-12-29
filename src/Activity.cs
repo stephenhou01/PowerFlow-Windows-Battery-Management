@@ -25,6 +25,7 @@ internal sealed class CpuValue {
 }
 internal sealed class CpuSet {
     public long Time,Busy;
+    public readonly HashSet<string> Names=new HashSet<string>(StringComparer.OrdinalIgnoreCase);
     public readonly Dictionary<int,CpuValue> Jobs=new Dictionary<int,CpuValue>();
     public static Dictionary<string,double> Compare(CpuSet a,CpuSet b){
         if(a==null || b==null || b.Time-a.Time<50000 || b.Time-a.Time>80000 || b.Busy<=a.Busy)return null;
@@ -79,7 +80,7 @@ internal sealed class ActivityReader {
             return string.Equals(name,"LockApp.exe",StringComparison.OrdinalIgnoreCase) || string.Equals(name,"LogonUI.exe",StringComparison.OrdinalIgnoreCase)?Activity.Idle:name;
         }finally{CloseHandle(h);}
     }
-    internal static CpuSet Capture(long time){
+    internal static CpuSet Capture(long time,bool namesOnly=false){
         int session;
         if(!ProcessIdToSessionId(GetCurrentProcessId(),out session))return null;
         var set=new CpuSet{Time=time};
@@ -91,6 +92,8 @@ internal sealed class ActivityReader {
             do{
                 int other;
                 if(row.Pid<=0 || !ProcessIdToSessionId(row.Pid,out other) || session!=other)continue;
+                set.Names.Add(Activity.Name(row.Image));
+                if(namesOnly)continue;
                 IntPtr h=OpenProcess(0x1000,false,row.Pid);
                 if(h==IntPtr.Zero)continue;
                 try{
@@ -100,6 +103,7 @@ internal sealed class ActivityReader {
                 }finally{CloseHandle(h);}
             }while(Process32Next(snapshot,ref row));
         }finally{CloseHandle(snapshot);}
+        if(namesOnly)return set;
         long idle,kernel,user;
         if(!GetSystemTimes(out idle,out kernel,out user))return null;
         set.Busy=kernel+user-idle;

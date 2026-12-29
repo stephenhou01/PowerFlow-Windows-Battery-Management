@@ -1,12 +1,16 @@
 ﻿<p align="center"><img src="assets/powerflow.png" width="72" alt="PowerFlow"></p>
 
-<h1 align="center">PowerFlow for Windows 1.5</h1>
+<h1 align="center">PowerFlow for Windows 1.8</h1>
+
+在面板按 **F10** 可查看 CPU 时间饼图、GPU 引擎占用率和整机放电量。选中程序，手动切换运行与退出状态，比较相同时长的平均瓦数、节电比例和续航变化。每轮保存在本机，支持反向复测。F8 查看睡眠记录，F9 打开待办（中文示例）。[实测指南与计算方法](docs/app-tests.zh-CN.md)
+
+[PowerFlow 1.8.0 · Setup](https://github.com/stephenhou01/PowerFlow-Windows-Battery-Management/raw/refs/heads/builds/v1.8.0/dist/PowerFlow-Setup.exe) · [SHA-256](https://github.com/stephenhou01/PowerFlow-Windows-Battery-Management/raw/refs/heads/builds/v1.8.0/dist/SHA256SUMS.txt)
 
 <p align="center"><strong>在 Windows 系统托盘查看充电功率、电池健康度和预计充满时间</strong><br>
 Windows battery monitor · Charging power in watts · Time to full</p>
 
 <p align="center">
-<a href="https://github.com/stephenhou01/PowerFlow-Windows-Battery-Management/releases/latest/download/PowerFlow.exe"><strong>下载 EXE</strong></a> · <a href="https://github.com/stephenhou01/PowerFlow-Windows-Battery-Management/releases/latest/download/PowerFlow-Portable.zip">便携版 ZIP</a> · <a href="docs/usage.zh-CN.md">中文使用说明</a>
+<a href="https://github.com/stephenhou01/PowerFlow-Windows-Battery-Management/raw/refs/heads/builds/v1.8.0/dist/PowerFlow.exe"><strong>下载 EXE</strong></a> · <a href="https://github.com/stephenhou01/PowerFlow-Windows-Battery-Management/raw/refs/heads/builds/v1.8.0/dist/PowerFlow-Portable.zip">便携版 ZIP</a> · <a href="docs/usage.zh-CN.md">中文使用说明</a>
 </p>
 
 <p align="center">
@@ -23,13 +27,19 @@ PowerFlow 是一款适用于 Windows 10 和 11 笔记本的离线电池监控工
 </p>
 <p align="center"><sub>界面示例使用演示数据。运行时读取本机硬件，缺失的传感器会标记为暂不可用。</sub></p>
 
+## 应用耗电实测
+
+![在示例数据下对比两段平均功率和放电量](assets/app-power-test.png)
+
+图中 12 W 和 9 W 为演示数据。实际结果使用同一台电脑的电池读数。测试者手动启停程序，其他负载也会影响功率差。请尽量使用相同的亮度、网络和工作内容，多次交替测试。
+
 ## 30 秒上手
 
-1. 下载并双击 [PowerFlow.exe](https://github.com/stephenhou01/PowerFlow-Windows-Battery-Management/releases/latest/download/PowerFlow.exe)。如果没看到图标，展开时钟旁的隐藏图标区域。
+1. 下载并双击 [PowerFlow.exe](https://github.com/stephenhou01/PowerFlow-Windows-Battery-Management/raw/refs/heads/builds/v1.8.0/dist/PowerFlow.exe)。如果没看到图标，展开时钟旁的隐藏图标区域。
 2. 悬停看瓦数和预计完成时间。单击展开面板，右键可以切换迷你窗、主题、通知或退出。
 3. 在「充电换算」选择「按电量」或「按时长」，拖动绿色滑块。试算不会修改充电策略。
 
-需要 .NET Framework 4.8 和 Windows 标准电池驱动。发行版为 x86，已在 Windows 10 x64 上验证。当前版本未做代码签名。可在[发布页](https://github.com/stephenhou01/PowerFlow-Windows-Battery-Management/releases/latest)下载 SHA-256 校验值。
+需要 .NET Framework 4.8 和 Windows 标准电池驱动。发行版为 x86，已在 Windows 10 x64 上验证。当前版本未做代码签名。请用上方 1.8.0 的 SHA-256 校验值核对下载文件。
 
 ## 语言切换与使用指南
 
@@ -69,6 +79,10 @@ PowerFlow 是一款适用于 Windows 10 和 11 笔记本的离线电池监控工
 - 充电曲线保留 90 天，程序名与用电按日汇总保留 30 天，电池容量日记录长期保留。程序默认关闭开机启动和通知，不安装驱动。
 - 电池容量可读时，充电电量显示四位小数。显示位数不代表硬件测量精度。预测目标不会更改硬件充电上限。
 
+## 新版数据
+
+睡眠记录保留 30 天。F9 待办和 F10 完整对照记录在本机分别保存，默认长期保留。任务模板为中文，实测窗口支持五种语言。所有实测由用户手动发起，应用不会自动退出其他程序或更改电源设置。
+
 ## 从源码构建
 
 在 Windows PowerShell 5.1 中进入仓库根目录。构建使用 .NET Framework 的 C# 编译器和 Windows 自带的 SQLite，无需下载 NuGet 包。
@@ -76,6 +90,9 @@ PowerFlow 是一款适用于 Windows 10 和 11 笔记本的离线电池监控工
 ```powershell
 .\build.ps1
 .\tests\Run.ps1
+.\tests\Sleep.ps1
+.\tests\Tasks.ps1
+.\tests\Lab.ps1
 .\package.ps1
 ```
 

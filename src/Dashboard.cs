@@ -10,7 +10,8 @@ internal sealed partial class PanelWindow {
     void Home(Canvas c){
         var p=c.P;var a=E.Current;
         Art.Logo(c.G,21,16,24);
-        c.Text("PowerFlow",53,13,196,29,17,p.Ink,true,0,true);
+        c.Text("PowerFlow",53,13,119,29,17,p.Ink,true,0,true);
+        TaskShortcut(c);
         Button(c,"mini",277,11,33,33,()=>Host.ToggleMini(),Host.Options.Mini);
         Button(c,"gear",316,11,33,33,()=>Go(3));
         Color accent=E.Slow?p.Orange:p.Accent;
@@ -88,7 +89,7 @@ internal sealed partial class PanelWindow {
         int[] pages={1,4,2,6};
         for(int i=0;i<4;i++){
             int page=pages[i],x=14+86*i;
-            bool active=page==Page || i==3 && Page==7;
+            bool active=page==Page || i==3 && (Page==7 || Page==8 || Page==9);
             bool hot=Zone(x,616,84,37,()=>Go(page));
             if(hot||active)c.Rect(x,616,84,37,10,active?c.P.Tint:c.P.Chip);
             Color ink=active || Page==0 && i==3?c.P.Green:c.P.Muted;

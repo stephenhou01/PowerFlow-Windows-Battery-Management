@@ -25,7 +25,9 @@ internal sealed partial class PanelWindow {
         wear=null;use=null;
     }
     void ObservePage(Canvas c){
-        Segments(c,16,58,340,34,new[]{L.Wear,L.Usage},Page==6?0:1,i=>Go(6+i),13);
+        Segments(c,16,58,340,34,new[]{L.Wear,L.Usage,L.SleepTab,L.Tasks},Page-6,i=>Go(6+i),12);
+        if(Page==9){TaskPage(c);return;}
+        if(Page==8){SleepPage(c);return;}
         var db=Host.History;
         if(!db.StatsReady){
             c.Card(16,106,340,135);
@@ -126,7 +128,8 @@ internal sealed partial class PanelWindow {
     }
     void UsagePage(Canvas c){
         var p=c.P;
-        Segments(c,16,104,340,30,new[]{L.Today,L.LastWeek,L.LastMonth},appRange,i=>{appRange=i;ResetView();});
+        Segments(c,16,104,217,30,new[]{L.Today,L.LastWeek,L.LastMonth},appRange,i=>{appRange=i;ResetView();},11.8f);
+        SleepButton(c,239,104,117,LabText.S("short")+"  F10",Host.ShowLab);
         var rows=use.Rows.Values;
         double total=rows.Sum(t=>t.Wh),sec=rows.Sum(t=>t.Seconds),cpu=rows.Sum(t=>t.Cpu);
         bool on=Host.Options.TrackApps,processors=modeIndex==1;

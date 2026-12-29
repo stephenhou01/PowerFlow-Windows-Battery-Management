@@ -1,10 +1,14 @@
 ﻿<p align="center"><img src="assets/powerflow.png" width="72" alt="PowerFlow"></p>
 
-<h1 align="center">PowerFlow for Windows 1.5</h1>
+<h1 align="center">PowerFlow for Windows 1.8</h1>
+
+Press **F10** in the panel for CPU time shares, GPU engine use and battery draw. Compare equal periods with an app running and closed. You control the app. Repeat in reverse order to check consistency. Results stay on this PC. F8 opens sleep logs and F9 opens tasks with a Chinese starter list.
+
+[PowerFlow 1.8.0 · Setup](https://github.com/stephenhou01/PowerFlow-Windows-Battery-Management/raw/refs/heads/builds/v1.8.0/dist/PowerFlow-Setup.exe) · [SHA-256](https://github.com/stephenhou01/PowerFlow-Windows-Battery-Management/raw/refs/heads/builds/v1.8.0/dist/SHA256SUMS.txt)
 
 <p align="center"><strong>Windows battery management and charging power in the system tray</strong></p>
 <p align="center">
-<a href="https://github.com/stephenhou01/PowerFlow-Windows-Battery-Management/releases/latest/download/PowerFlow.exe"><strong>Download EXE</strong></a> · <a href="https://github.com/stephenhou01/PowerFlow-Windows-Battery-Management/releases/latest/download/PowerFlow-Portable.zip">Portable ZIP</a> · <a href="https://github.com/stephenhou01/PowerFlow-Windows-Battery-Management/releases/latest">Release notes</a>
+<a href="https://github.com/stephenhou01/PowerFlow-Windows-Battery-Management/raw/refs/heads/builds/v1.8.0/dist/PowerFlow.exe"><strong>Download EXE</strong></a> · <a href="https://github.com/stephenhou01/PowerFlow-Windows-Battery-Management/raw/refs/heads/builds/v1.8.0/dist/PowerFlow-Portable.zip">Portable ZIP</a> · <a href="https://github.com/stephenhou01/PowerFlow-Windows-Battery-Management/releases/latest">Release notes</a>
 </p>
 <p align="center">
 <a href="README.md">简体中文</a> · English · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.ja.md">日本語</a>
